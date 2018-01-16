@@ -51,3 +51,12 @@ cd
 git clone git://github.com/gabfl/bigquery_fdw.git && cd bigquery_fdw
 python3 setup.py install
 ```
+
+## Create BigQuery credential file
+
+Create a BigQuery "Service Account" (see https://github.com/gabfl/bigquery_fdw/blob/master/docs/service_account.md) and save it to `/opt/bigquery_fdw/user.json`:
+
+```bash
+mkdir /opt/bigquery_fdw
+nano /opt/bigquery_fdw/user.json # <-- fill with BigQuery Json
+```
