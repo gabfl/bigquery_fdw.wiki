@@ -2,6 +2,8 @@ If you would like to stage `bigquery_fdw` on a test instance before installing i
 
 ## Stage a Debian/Ubuntu instance
 
+Stage a new Debian/Ubuntu instance on your preferred cloud provider.
+
 ## Install PostgreSQL 10
 
 ```bash
