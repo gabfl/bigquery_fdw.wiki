@@ -60,3 +60,44 @@ Create a BigQuery "Service Account" (see https://github.com/gabfl/bigquery_fdw/b
 mkdir /opt/bigquery_fdw
 nano /opt/bigquery_fdw/user.json # <-- fill with BigQuery Json
 ```
+
+## Create a foreign table
+
+```bash
+su postgres
+psql
+```
+
+```sql
+-- Create a database called `fdw`
+CREATE DATABASE fdw;
+
+-- Connect to the database
+\c fdw
+
+-- Create extention
+CREATE EXTENSION multicorn;
+
+-- Create connector to bigquery_fdw
+CREATE SERVER bigquery_srv FOREIGN DATA WRAPPER multicorn
+OPTIONS (
+    wrapper 'bigquery_fdw.fdw.ConstantForeignDataWrapper'
+);
+
+-- Create a table to match your bigquery table
+CREATE FOREIGN TABLE my_bigquery_table (
+    column1 text,
+    column2 bigint
+) SERVER bigquery_srv
+OPTIONS (
+    fdw_dataset  'my_dataset',
+    fdw_table 'my_table',
+    fdw_key '/opt/bigquery_fdw/user.json'
+);
+
+-- Query your table
+SELECT *
+FROM my_bigquery_table
+WHERE [...]
+LIMIT 10;
+```
